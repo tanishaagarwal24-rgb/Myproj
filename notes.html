@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio website of [Your Name] showcasing projects, skills, and contact information." />
+    <title>[Your Name] | Portfolio</title>
+    <style>
+        /* ===== CSS START ===== */
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: #004aad;
+            color: #fff;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #004aad, #0099ff);
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h2 span {
+            color: #ffd700;
+        }
+
+        /* About Section */
+        .about {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            border-radius: 50%;
+            margin-top: 1rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            background-color: #f5f5f5;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .project-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        input, textarea {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            background-color: #004aad;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #003a88;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #004aad;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+        /* ===== CSS END ===== */
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">MyPortfolio</h1>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="menu-toggle" class="menu-btn" aria-label="Toggle Navigation Menu">☰</button>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Hello, I'm <span>[Your Name]</span></h2>
+            <p>A passionate web developer building modern, accessible websites.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>
+            I’m a front-end developer with a strong focus on creating responsive, user-friendly, and accessible web applications using HTML, CSS, and JavaScript.
+        </p>
+        <img src="profile.jpg" alt="Portrait of [Your Name]" class="profile-img">
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="project1.jpg" alt="Screenshot of Project 1" />
+                <h3>Project One</h3>
+                <p>A responsive landing page built using HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="project-card">
+                <img src="project2.jpg" alt="Screenshot of Project 2" />
+                <h3>Project Two</h3>
+                <p>An interactive to-do app built with modern JavaScript features.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" required aria-required="true" />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" required aria-required="true" />
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" required aria-required="true"></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <p id="form-status"></p>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> [Your Name]. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ===== JavaScript START =====
+        // Toggle navigation menu (mobile)
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+
+        // Display current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Simple form submission handler
+        const form = document.getElementById('contactForm');
+        const statusText = document.getElementById('form-status');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            statusText.textContent = "Thank you! Your message has been sent.";
+            form.reset();
+        });
+        // ===== JavaScript END =====
+    </script>
+</body>
+</html>
